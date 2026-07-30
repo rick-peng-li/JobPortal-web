@@ -1,8 +1,15 @@
-FROM node:18.18.0
+FROM node:20-alpine
+
 WORKDIR /app
-ENV PATH /app/node_modules/.bin:$PATH
-COPY package.json ./
+
+COPY package*.json ./
+
 RUN npm install
+
 COPY . .
-EXPOSE 5173
+
+EXPOSE 5137
+
+ENV VITE_API_URL=http://localhost:5555/api/v1
+
 CMD ["npm", "run", "dev"]

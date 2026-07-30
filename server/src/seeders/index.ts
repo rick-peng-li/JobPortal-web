@@ -1,9 +1,8 @@
-import UserTypeSeeder from "./user-type.seeder";
+import DatabaseSeeder from "./database-seeder";
 
 export default class Seeder {
   public static async run() {
-    // Run seeders
-    console.log(`🌱[Server]: Running seeders`);
-    await UserTypeSeeder.run();
+    console.log("🌱[Server]: Running seeders");
+    await DatabaseSeeder.run();
   }
 }

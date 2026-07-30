@@ -13,6 +13,7 @@ const MyJobsPage = lazy(() => import("@/pages/MyJobsPage"));
 const SavedJobsPage = lazy(() => import("@/pages/SavedJobsPage"));
 const MessagesPage = lazy(() => import("@/pages/MessagesPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
+const JobDetailPage = lazy(() => import("@/pages/JobDetailPage"));
 
 function App() {
   const { isAuthenticated } = useAuth();
@@ -22,6 +23,7 @@ function App() {
         <Routes>
           <Route path="/" element={<AppWrapper />}>
             <Route index element={<HomePage />} />
+            <Route path="/jobs/:id" element={<JobDetailPage />} />
             <Route path="/my-jobs" element={<MyJobsPage />} />
             <Route path="/saved-jobs" element={<SavedJobsPage />} />
             <Route path="/messages" element={<MessagesPage />} />
@@ -35,6 +37,7 @@ function App() {
         <Routes>
           <Route path="/" element={<AppWrapper />}>
             <Route index element={<HomePage />} />
+            <Route path="/jobs/:id" element={<JobDetailPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />

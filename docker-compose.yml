@@ -8,6 +8,11 @@ services:
       - mongo-data:/data/db
     ports:
       - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   server:
     build: ./server
@@ -15,12 +20,17 @@ services:
     ports:
       - "5555:5555"
     depends_on:
-      - mongo
+      mongo:
+        condition: service_healthy
     environment:
-      -  MONGO_URL=mongodb://mongo:27017/job-portal
+      - PORT=5555
+      - NODE_ENV=development
+      - JWT_SECRET=jwt_secret_key_change_in_production
+      - MONGO_URL=mongodb://mongo:27017/job-portal
     volumes:
       - ./server:/app
       - /app/node_modules
+    command: npm start
 
   client:
     build: ./client
@@ -29,9 +39,12 @@ services:
       - "5137:5137"
     tty: true
     stdin_open: true
+    environment:
+      - VITE_API_URL=http://localhost:5555/api/v1
     volumes:
       - ./client:/app
       - /app/node_modules
+    command: npm run dev
 
 volumes:
   mongo-data:
